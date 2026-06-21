@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANABIE｜英作文 フック文パターン集</title>
+<style>
+:root{--brown:#4b2c20;--green:#8DB600;--orange:#f57c00;--beige:#f7f5f0;--ink:#3a2a20;--muted:#8b7d75;--line:#e3dccf;--card:#fff;}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;background:var(--beige);color:var(--ink);line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 64px}
+header.top{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--green);padding-bottom:12px;margin-bottom:16px}
+header.top .brand{font-weight:800;font-size:1.35rem;color:var(--brown);letter-spacing:.04em}
+header.top .sub{color:var(--muted);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:0 0 16px}
+h2{font-size:1.05rem;margin:0 0 10px;color:var(--brown);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block}
+.note{color:var(--muted);font-size:.85rem}
+.hook{border-left:3px solid var(--green);padding:6px 0 6px 12px;margin:0 0 12px}
+.hook .type{display:inline-block;background:var(--green);color:#fff;border-radius:6px;padding:1px 8px;font-size:.74rem;margin-right:6px;font-weight:700}
+.hook .frame{font-weight:700;color:var(--brown)}
+.hook .ex{font-size:.92rem;margin-top:2px}
+.hook .ja{color:var(--muted);font-size:.84rem}
+.copy{border:1px solid var(--line);background:#fff;color:var(--brown);border-radius:8px;padding:2px 8px;font-size:.74rem;cursor:pointer;margin-left:6px}
+.gen{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+input,select{font-family:inherit;font-size:.95rem;border:1px solid var(--line);border-radius:10px;padding:8px 10px;background:#fffdf9}
+.btn{font-family:inherit;font-weight:700;border:none;border-radius:10px;padding:9px 16px;color:#fff;background:var(--orange);cursor:pointer}
+#out{margin-top:10px;font-size:.95rem}
+#out .line{border-left:3px solid var(--orange);padding-left:10px;margin:0 0 6px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">MANABIE</span>
+    <span class="sub">英作文 フック文パターン集｜最初の一文で読み手をつかむ</span>
+  </header>
+
+  <div class="card">
+    <p class="note">エッセイ・スピーチ・自己PRの<b>書き出し（hook）</b>は印象を左右します。型を選び、トピックを入れて自分用のフック文を量産しましょう。</p>
+    <div class="gen">
+      <input id="topic" type="text" placeholder="トピック（例：reading / soccer / online learning）" style="flex:1;min-width:180px">
+      <select id="ttype">
+        <option value="question">疑問で始める</option>
+        <option value="stat">数字・事実で始める</option>
+        <option value="quote">引用・格言で始める</option>
+        <option value="story">小さな場面で始める</option>
+        <option value="contrast">意外性・逆説で始める</option>
+        <option value="imagine">想像させて始める</option>
+      </select>
+      <button class="btn" id="genBtn">フック文を作る</button>
+    </div>
+    <div id="out"></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>① 疑問で始める（Question hook）</h2>
+    <div class="hook"><span class="type">型</span><span class="frame">Have you ever wondered why ...?</span> <button class="copy">コピー</button><div class="ex">Have you ever wondered why some people learn languages so fast?</div><div class="ja">なぜ語学が驚くほど速い人がいるのか、考えたことはありますか。</div></div>
+    <div class="hook"><span class="type">型</span><span class="frame">What would happen if ...?</span> <button class="copy">コピー</button><div class="ex">What would happen if every student had a mentor?</div><div class="ja">もしすべての生徒に助言者がいたら、何が起こるだろう。</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>② 数字・事実で始める（Statistic hook）</h2>
+    <div class="hook"><span class="type">型</span><span class="frame">More than X percent of ... .</span> <button class="copy">コピー</button><div class="ex">More than ninety percent of teenagers now own a smartphone.</div><div class="ja">今や10代の9割超がスマートフォンを持っている。</div></div>
+    <div class="hook"><span class="type">型</span><span class="frame">Every single day, ... .</span> <button class="copy">コピー</button><div class="ex">Every single day, millions of plastic bottles end up in the ocean.</div><div class="ja">来る日も来る日も、無数のペットボトルが海へ流れ着く。</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>③ 引用・格言で始める（Quote hook）</h2>
+    <div class="hook"><span class="type">型</span><span class="frame">As the saying goes, "..."</span> <button class="copy">コピー</button><div class="ex">As the saying goes, "Practice makes perfect."</div><div class="ja">ことわざにあるように、「習うより慣れろ」。</div></div>
+    <div class="hook"><span class="type">型</span><span class="frame">Someone once said that ... .</span> <button class="copy">コピー</button><div class="ex">Someone once said that a journey of a thousand miles begins with a single step.</div><div class="ja">千里の道も一歩から、と誰かが言った。</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>④ 小さな場面で始める（Story hook）</h2>
+    <div class="hook"><span class="type">型</span><span class="frame">Last summer, I ... .</span> <button class="copy">コピー</button><div class="ex">Last summer, I stood at the start line, my heart pounding.</div><div class="ja">去年の夏、私はスタートラインに立ち、胸を高鳴らせていた。</div></div>
+    <div class="hook"><span class="type">型</span><span class="frame">It was a cold morning when ... .</span> <button class="copy">コピー</button><div class="ex">It was a cold morning when I first picked up a guitar.</div><div class="ja">初めてギターを手にしたのは、ある寒い朝だった。</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>⑤ 意外性・逆説で始める（Contrast hook）</h2>
+    <div class="hook"><span class="type">型</span><span class="frame">Most people believe ... , but the truth is ... .</span> <button class="copy">コピー</button><div class="ex">Most people believe talent decides everything, but the truth is effort matters more.</div><div class="ja">多くの人は才能がすべてを決めると信じるが、本当は努力のほうが効く。</div></div>
+    <div class="hook"><span class="type">型</span><span class="frame">We often think ... . In fact, ... .</span> <button class="copy">コピー</button><div class="ex">We often think failure is the end. In fact, it is where learning begins.</div><div class="ja">失敗は終わりだと思いがちだが、実はそこから学びが始まる。</div></div>
+  </div>
+
+  <div class="card">
+    <h2><span class="dot"></span>⑥ 想像させて始める（Imagine hook）</h2>
+    <div class="hook"><span class="type">型</span><span class="frame">Imagine a world where ... .</span> <button class="copy">コピー</button><div class="ex">Imagine a world where no one ever felt left out.</div><div class="ja">誰一人として疎外感を抱かない世界を想像してみてほしい。</div></div>
+    <div class="hook"><span class="type">型</span><span class="frame">Picture yourself ... .</span> <button class="copy">コピー</button><div class="ex">Picture yourself speaking English without any fear.</div><div class="ja">何の恐れもなく英語を話す自分を思い描いてみよう。</div></div>
+  </div>
+</div>
+
+<script>
+const T={
+  question:[t=>`Have you ever wondered why ${t} matters so much?`, t=>`What would happen if everyone took ${t} seriously?`],
+  stat:[t=>`More than half of us underestimate the power of ${t}.`, t=>`Every single day, ${t} quietly shapes our future.`],
+  quote:[t=>`As the saying goes, "where there is a will, there is a way" — and ${t} proves it.`, t=>`Someone once said that ${t} is the key that unlocks growth.`],
+  story:[t=>`Last summer, ${t} changed the way I see the world.`, t=>`It was an ordinary afternoon when ${t} suddenly mattered to me.`],
+  contrast:[t=>`Most people believe ${t} is simple, but the truth is far richer.`, t=>`We often overlook ${t}. In fact, it may decide everything.`],
+  imagine:[t=>`Imagine a world without ${t}.`, t=>`Picture yourself mastering ${t} with confidence.`]
+};
+document.getElementById('genBtn').addEventListener('click',()=>{
+  const t=(document.getElementById('topic').value.trim()||'this idea');
+  const k=document.getElementById('ttype').value;
+  const out=document.getElementById('out'); out.innerHTML='';
+  (T[k]||[]).forEach(f=>{
+    const d=document.createElement('div'); d.className='line'; d.textContent=f(t);
+    out.appendChild(d);
+  });
+});
+document.addEventListener('click',e=>{
+  if(!e.target.classList.contains('copy')) return;
+  const ex=e.target.closest('.hook').querySelector('.ex');
+  navigator.clipboard?.writeText(ex?ex.textContent.trim():'');
+  const old=e.target.textContent; e.target.textContent='コピー済'; setTimeout(()=>e.target.textContent=old,900);
+});
+</script>
+</body>
+</html>

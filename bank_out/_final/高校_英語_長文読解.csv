@@ -1,0 +1,37 @@
+﻿"grade","subject","unit","level","q","choice1","choice2","choice3","choice4","answer","explanation"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Sam likes drawing pictures. Sam enjoys it at night at his room. It makes Sam very happy.
+Q: When does Sam enjoy it?","after dinner","every Sunday","every morning","at night","at night","本文に 'enjoys it at night' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Ken likes soccer. Ken enjoys it every Sunday at the park. It makes Ken very happy.
+Q: Where does Ken do it?","the music room","the park","his room","the pool","the park","本文に 'at the park' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Emma likes swimming. Emma enjoys it every morning at the pool. It makes Emma very happy.
+Q: What does Emma like?","reading","soccer","drawing pictures","swimming","swimming","本文に 'Emma likes swimming.' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Ken likes soccer. Ken enjoys it every Sunday at the park. It makes Ken very happy.
+Q: What does Ken like?","reading","swimming","playing the piano","soccer","soccer","本文に 'Ken likes soccer.' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Tom likes cooking. Tom enjoys it on weekends at the kitchen. It makes Tom very happy.
+Q: What does Tom like?","soccer","reading","cooking","drawing pictures","cooking","本文に 'Tom likes cooking.' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Ken likes soccer. Ken enjoys it every Sunday at the park. It makes Ken very happy.
+Q: When does Ken enjoy it?","every morning","in the evening","every Sunday","at night","every Sunday","本文に 'enjoys it every Sunday' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Sam likes drawing pictures. Sam enjoys it at night at his room. It makes Sam very happy.
+Q: Where does Sam do it?","the music room","his room","the library","the pool","his room","本文に 'at his room' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Sam likes drawing pictures. Sam enjoys it at night at his room. It makes Sam very happy.
+Q: What does Sam like?","drawing pictures","soccer","playing the piano","reading","drawing pictures","本文に 'Sam likes drawing pictures.' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Mary likes reading. Mary enjoys it after dinner at the library. It makes Mary very happy.
+Q: When does Mary enjoy it?","after dinner","every morning","in the evening","every Sunday","after dinner","本文に 'enjoys it after dinner' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Yuki likes playing the piano. Yuki enjoys it in the evening at the music room. It makes Yuki very happy.
+Q: Where does Yuki do it?","the music room","his room","the park","the library","the music room","本文に 'at the music room' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Emma likes swimming. Emma enjoys it every morning at the pool. It makes Emma very happy.
+Q: When does Emma enjoy it?","every Sunday","on weekends","at night","every morning","every morning","本文に 'enjoys it every morning' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Mary likes reading. Mary enjoys it after dinner at the library. It makes Mary very happy.
+Q: Where does Mary do it?","the library","the pool","the park","his room","the library","本文に 'at the library' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Yuki likes playing the piano. Yuki enjoys it in the evening at the music room. It makes Yuki very happy.
+Q: When does Yuki enjoy it?","at night","every Sunday","in the evening","every morning","in the evening","本文に 'enjoys it in the evening' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Tom likes cooking. Tom enjoys it on weekends at the kitchen. It makes Tom very happy.
+Q: Where does Tom do it?","the music room","the kitchen","the pool","the library","the kitchen","本文に 'at the kitchen' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Mary likes reading. Mary enjoys it after dinner at the library. It makes Mary very happy.
+Q: What does Mary like?","swimming","reading","drawing pictures","soccer","reading","本文に 'Mary likes reading.' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Tom likes cooking. Tom enjoys it on weekends at the kitchen. It makes Tom very happy.
+Q: When does Tom enjoy it?","at night","in the evening","every morning","on weekends","on weekends","本文に 'enjoys it on weekends' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Emma likes swimming. Emma enjoys it every morning at the pool. It makes Emma very happy.
+Q: Where does Emma do it?","the pool","his room","the kitchen","the library","the pool","本文に 'at the pool' とある。"
+"高校","英語","長文読解（内容一致）","標準","[Passage] Yuki likes playing the piano. Yuki enjoys it in the evening at the music room. It makes Yuki very happy.
+Q: What does Yuki like?","swimming","reading","drawing pictures","playing the piano","playing the piano","本文に 'Yuki likes playing the piano.' とある。"

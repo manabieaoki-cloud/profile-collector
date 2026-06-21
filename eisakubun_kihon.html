@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANABIE｜英作文 上級リソース</title>
+<style>
+:root{--brown:#4b2c20;--green:#8DB600;--orange:#f57c00;--beige:#f7f5f0;--ink:#3a2a20;--muted:#8b7d75;--line:#e3dccf;--card:#fff;}
+*{box-sizing:border-box}html,body{margin:0;padding:0}
+body{font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;background:var(--beige);color:var(--ink);line-height:1.7}
+.wrap{max-width:860px;margin:0 auto;padding:18px 16px 64px}
+header.top{display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;border-bottom:3px solid var(--green);padding-bottom:12px;margin-bottom:16px}
+header.top .brand{font-weight:800;font-size:1.35rem;color:var(--brown);letter-spacing:.04em}
+header.top .sub{color:var(--muted);font-size:.85rem}
+.card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:18px 16px;margin:0 0 16px}
+h2{font-size:1.05rem;margin:0 0 10px;color:var(--brown);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block}
+h3{font-size:.95rem;color:var(--brown);margin:14px 0 6px}
+.note{color:var(--muted);font-size:.85rem}
+.tabs{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.tab{border:1px solid var(--line);background:#fffdf9;border-radius:999px;padding:7px 14px;font-size:.9rem;cursor:pointer}
+.tab[aria-selected=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.pat{border-left:3px solid var(--orange);padding:6px 0 6px 12px;margin:0 0 12px}
+.pat .frame{font-weight:700;color:var(--brown)}
+.pat .ex{font-size:.92rem;margin-top:2px}
+.pat .ja{color:var(--muted);font-size:.84rem}
+.lvl{display:inline-block;background:var(--brown);color:#fff;border-radius:6px;padding:1px 8px;font-size:.74rem;margin-right:6px}
+.lvl.adv{background:var(--orange)}
+.copy{border:1px solid var(--line);background:#fff;color:var(--brown);border-radius:8px;padding:2px 8px;font-size:.74rem;cursor:pointer;margin-left:6px}
+.hidden{display:none}
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+td,th{border:1px solid var(--line);padding:6px 8px;text-align:left;vertical-align:top}
+th{background:#fffdf9;color:var(--brown)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">MANABIE</span>
+    <span class="sub">英作文 上級リソース｜論理を組み立てる高度な英文パターン</span>
+  </header>
+
+  <div class="card">
+    <p class="note">基本の英作文から一段上へ。<b>「主張→理由→具体→再主張」</b>の論理展開を、そのまま使える上級フレーズで支えます。テーマを選んで型を覚え、自分の内容を流し込みましょう。コピーして練習に使えます。</p>
+    <div class="tabs" id="tabs">
+      <span class="tab" data-t="opinion" aria-selected="true">意見・主張</span>
+      <span class="tab" data-t="contrast">対比・譲歩</span>
+      <span class="tab" data-t="cause">因果・根拠</span>
+      <span class="tab" data-t="example">具体例・列挙</span>
+      <span class="tab" data-t="abstract">抽象化・一般化</span>
+      <span class="tab" data-t="essay">エッセイ全文モデル</span>
+    </div>
+  </div>
+
+  <div class="card panel" data-p="opinion">
+    <h2><span class="dot"></span>意見・主張を述べる</h2>
+    <div class="pat"><span class="lvl">標準</span><span class="frame">I think that ...</span> <button class="copy">コピー</button><div class="ex">I think that reading books is important.</div><div class="ja">本を読むことは大切だと思う。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">From my perspective, ... ; this view is supported by ...</span> <button class="copy">コピー</button><div class="ex">From my perspective, daily reading shapes critical thinking; this view is supported by the way it exposes us to diverse arguments.</div><div class="ja">私の見方では、毎日の読書が批判的思考を形づくる。多様な論に触れさせてくれる点がこれを裏づける。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">It is widely argued that ... ; however, I would contend that ...</span> <button class="copy">コピー</button><div class="ex">It is widely argued that technology isolates us; however, I would contend that it can deepen genuine connection when used wisely.</div><div class="ja">技術は人を孤立させるとよく言われるが、賢く使えば真のつながりを深めうると私は主張したい。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">There is little doubt that ...</span> <button class="copy">コピー</button><div class="ex">There is little doubt that consistent effort outweighs raw talent in the long run.</div><div class="ja">長期的には、地道な努力が生まれ持った才能に勝ることはほぼ疑いない。</div></div>
+  </div>
+
+  <div class="card panel hidden" data-p="contrast">
+    <h2><span class="dot"></span>対比・譲歩で論を強くする</h2>
+    <div class="pat"><span class="lvl">標準</span><span class="frame">but / however</span> <button class="copy">コピー</button><div class="ex">Studying alone is efficient, but discussing ideas with others is also valuable.</div><div class="ja">一人で学ぶのは効率的だが、他者と意見を交わすのも価値がある。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">While it is true that ... , it does not follow that ...</span> <button class="copy">コピー</button><div class="ex">While it is true that exams cause stress, it does not follow that they should be abolished.</div><div class="ja">試験がストレスを生むのは事実だが、だからといって廃止すべきだとは言えない。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">Admittedly, ... . Nevertheless, ...</span> <button class="copy">コピー</button><div class="ex">Admittedly, online learning lacks face-to-face warmth. Nevertheless, it opens doors for those who cannot attend in person.</div><div class="ja">確かにオンライン学習は対面の温かみを欠く。それでも、通えない人々に道を開く。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">Far from ... , ... actually ...</span> <button class="copy">コピー</button><div class="ex">Far from weakening memory, taking notes by hand actually strengthens it.</div><div class="ja">手書きのメモは記憶を弱めるどころか、実際には強化する。</div></div>
+  </div>
+
+  <div class="card panel hidden" data-p="cause">
+    <h2><span class="dot"></span>因果・根拠を示す</h2>
+    <div class="pat"><span class="lvl">標準</span><span class="frame">because ...</span> <button class="copy">コピー</button><div class="ex">I exercise every day because it keeps me healthy.</div><div class="ja">健康を保つため、私は毎日運動する。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">This is largely because ...</span> <button class="copy">コピー</button><div class="ex">Cities keep growing, and this is largely because they offer more job opportunities.</div><div class="ja">都市が拡大し続けるのは、主に雇用機会が多いからだ。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">As a consequence, ...</span> <button class="copy">コピー</button><div class="ex">Plastic use has soared; as a consequence, oceans are now filled with waste.</div><div class="ja">プラスチック使用が急増し、その結果、海はごみであふれている。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">..., which in turn leads to ...</span> <button class="copy">コピー</button><div class="ex">Good sleep improves focus, which in turn leads to better performance.</div><div class="ja">良質な睡眠は集中力を高め、それがさらに成果の向上につながる。</div></div>
+  </div>
+
+  <div class="card panel hidden" data-p="example">
+    <h2><span class="dot"></span>具体例・列挙で説得する</h2>
+    <div class="pat"><span class="lvl">標準</span><span class="frame">For example, ...</span> <button class="copy">コピー</button><div class="ex">For example, my brother learned English by watching movies.</div><div class="ja">たとえば、兄は映画を見て英語を学んだ。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">A case in point is ...</span> <button class="copy">コピー</button><div class="ex">A case in point is Japan, where an aging society has reshaped the workforce.</div><div class="ja">その好例が日本で、高齢化が労働力を作り変えた。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">To illustrate, consider ...</span> <button class="copy">コピー</button><div class="ex">To illustrate, consider how a single volunteer can inspire an entire community.</div><div class="ja">例として、一人のボランティアが地域全体を動かしうることを考えてみよう。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">Not only ... but also ...</span> <button class="copy">コピー</button><div class="ex">Travel not only broadens our knowledge but also reshapes our values.</div><div class="ja">旅は知識を広げるだけでなく、価値観をも作り変える。</div></div>
+  </div>
+
+  <div class="card panel hidden" data-p="abstract">
+    <h2><span class="dot"></span>抽象化・一般化でまとめる</h2>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">In essence, ...</span> <button class="copy">コピー</button><div class="ex">In essence, learning is less about memorizing facts than about asking better questions.</div><div class="ja">本質的に、学びとは事実の暗記より、よりよい問いを立てることだ。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">More broadly, ...</span> <button class="copy">コピー</button><div class="ex">More broadly, this pattern reflects how habits, not intentions, shape our lives.</div><div class="ja">より広く言えば、これは意図ではなく習慣が人生を形づくることを示す。</div></div>
+    <div class="pat"><span class="lvl adv">上級</span><span class="frame">Ultimately, what matters is ...</span> <button class="copy">コピー</button><div class="ex">Ultimately, what matters is not how fast we go but whether we keep going.</div><div class="ja">結局のところ重要なのは、速さではなく続けられるかどうかだ。</div></div>
+  </div>
+
+  <div class="card panel hidden" data-p="essay">
+    <h2><span class="dot"></span>エッセイ全文モデル（120語・賛否型）</h2>
+    <p class="note">テーマ: "Should students use smartphones at school?"（構成：導入→主張→理由①具体→理由②譲歩→結論）</p>
+    <div class="pat"><button class="copy">コピー</button><div class="ex">
+Smartphones have become a part of daily life, and schools now face the question of whether to allow them. In my view, students should be permitted to use them under clear rules. First, smartphones give instant access to dictionaries and educational apps, which makes learning more efficient. A student who is unsure of a word can check it at once instead of losing focus. Admittedly, phones can also distract learners and tempt them to use social media in class. Nevertheless, this problem can be solved by simple guidelines rather than a total ban. Ultimately, what matters is not the device itself but how wisely we use it. With proper guidance, smartphones can become powerful tools for learning.
+    </div></div>
+    <h3>採点の観点（自己チェック）</h3>
+    <table>
+      <tr><th>観点</th><th>確認ポイント</th></tr>
+      <tr><td>構成</td><td>導入・主張・理由・譲歩・結論が揃っているか</td></tr>
+      <tr><td>結束</td><td>First / Admittedly / Nevertheless / Ultimately などの接続表現があるか</td></tr>
+      <tr><td>具体</td><td>抽象的主張に具体例が添えられているか</td></tr>
+      <tr><td>正確さ</td><td>主述の一致・時制・冠詞・前置詞のミスがないか</td></tr>
+    </table>
+  </div>
+</div>
+
+<script>
+const tabs=document.querySelectorAll('#tabs .tab');
+const panels=document.querySelectorAll('.panel');
+tabs.forEach(t=>t.addEventListener('click',()=>{
+  tabs.forEach(x=>x.setAttribute('aria-selected', x===t?'true':'false'));
+  panels.forEach(p=>p.classList.toggle('hidden', p.dataset.p!==t.dataset.t));
+}));
+document.addEventListener('click',e=>{
+  if(!e.target.classList.contains('copy')) return;
+  const ex=e.target.closest('.pat').querySelector('.ex')||e.target.parentElement;
+  const txt=(e.target.closest('.pat').querySelector('.frame')?.textContent||'')+ '\n' + (ex?ex.textContent.trim():'');
+  navigator.clipboard?.writeText(txt.trim());
+  const old=e.target.textContent; e.target.textContent='コピー済'; setTimeout(()=>e.target.textContent=old,900);
+});
+</script>
+</body>
+</html>

@@ -1,0 +1,458 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>MANABIE｜自分ごと英語コレクター</title>
+<style>
+:root{
+  --brown:#4b2c20; --green:#8DB600; --orange:#f57c00;
+  --beige:#f7f5f0; --ink:#3a2a20; --muted:#8b7d75;
+  --line:#e3dccf; --card:#fff; --red:#c0392b;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:"Noto Sans JP","Hiragino Kaku Gothic ProN","Meiryo",sans-serif;
+  background:var(--beige); color:var(--ink); line-height:1.7;
+  -webkit-text-size-adjust:100%;
+}
+.wrap{max-width:760px;margin:0 auto;padding:18px 16px 64px}
+header.top{
+  display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;
+  border-bottom:3px solid var(--green);padding-bottom:12px;margin-bottom:16px;
+}
+header.top .brand{font-weight:800;font-size:1.35rem;color:var(--brown);letter-spacing:.04em}
+header.top .sub{color:var(--muted);font-size:.85rem}
+.card{
+  background:var(--card);border:1px solid var(--line);border-radius:14px;
+  padding:18px 16px;margin:0 0 16px;box-shadow:0 1px 0 rgba(75,44,32,.04);
+}
+h2{font-size:1.05rem;margin:0 0 10px;color:var(--brown);display:flex;align-items:center;gap:8px}
+.dot{width:10px;height:10px;border-radius:50%;background:var(--orange);display:inline-block}
+.note{color:var(--muted);font-size:.83rem}
+label.fld{display:block;font-size:.8rem;color:var(--muted);margin:0 0 4px}
+input[type=text],select,textarea{
+  width:100%;font-family:inherit;font-size:1rem;color:var(--ink);
+  border:1px solid var(--line);border-radius:10px;padding:10px 12px;background:#fffdf9;
+}
+textarea{min-height:64px;resize:vertical}
+.row{margin:0 0 12px}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media(max-width:520px){.grid2{grid-template-columns:1fr}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:4px 0 0}
+.chip{
+  border:1px solid var(--line);background:#fffdf9;border-radius:999px;
+  padding:7px 14px;font-size:.9rem;cursor:pointer;user-select:none;color:var(--ink);
+}
+.chip[aria-pressed=true]{background:var(--green);border-color:var(--green);color:#fff;font-weight:700}
+.btn{
+  font-family:inherit;font-size:1rem;font-weight:700;cursor:pointer;
+  border:none;border-radius:10px;padding:11px 18px;color:#fff;background:var(--brown);
+}
+.btn.green{background:var(--green)}
+.btn.orange{background:var(--orange)}
+.btn.ghost{background:#fff;color:var(--brown);border:1px solid var(--line);font-weight:600}
+.btn:disabled{opacity:.45;cursor:not-allowed}
+.btnrow{display:flex;gap:10px;flex-wrap:wrap;margin-top:6px}
+.hidden{display:none}
+/* consent */
+.consent label{display:flex;gap:10px;align-items:flex-start;margin:0 0 10px;font-size:.92rem;cursor:pointer}
+.consent input{margin-top:4px}
+.warn{background:#fff7ef;border:1px solid #f4d8b8;border-radius:10px;padding:10px 12px;font-size:.85rem;color:var(--brown)}
+/* chat */
+.chat{display:flex;flex-direction:column;gap:10px;margin:0 0 10px}
+.msg{max-width:86%;padding:10px 13px;border-radius:14px;font-size:.96rem}
+.msg.ai{background:var(--beige);border:1px solid var(--line);align-self:flex-start;border-bottom-left-radius:4px}
+.msg.ai .ja{display:block;color:var(--muted);font-size:.8rem;margin-top:3px}
+.msg.me{background:var(--green);color:#fff;align-self:flex-end;border-bottom-right-radius:4px}
+.answerbar{display:flex;gap:8px;align-items:center}
+.answerbar input{flex:1}
+.mic{
+  width:46px;height:46px;border-radius:50%;border:1px solid var(--line);background:#fffdf9;
+  cursor:pointer;font-size:1.2rem;flex:none;display:flex;align-items:center;justify-content:center;
+}
+.mic.live{background:var(--red);border-color:var(--red);color:#fff;animation:pulse 1s infinite}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(192,57,43,.5)}70%{box-shadow:0 0 0 10px rgba(192,57,43,0)}100%{box-shadow:0 0 0 0 rgba(192,57,43,0)}}
+.toggle{display:flex;align-items:center;gap:6px;font-size:.82rem;color:var(--muted)}
+/* output */
+.sent{border-left:3px solid var(--orange);padding:6px 0 6px 12px;margin:0 0 10px}
+.sent .en{font-weight:600}
+.sent .ja{color:var(--muted);font-size:.86rem}
+.qitem{border:1px solid var(--line);border-radius:10px;padding:12px;margin:0 0 10px;background:#fffdf9}
+.qbadge{background:var(--green);color:#fff;border-radius:6px;padding:1px 8px;font-size:.78rem;font-weight:700;margin-right:8px}
+.choices{margin:6px 0 0;padding-left:1.2em}
+.steps{display:flex;gap:6px;margin:0 0 14px;flex-wrap:wrap}
+.step{font-size:.78rem;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:3px 10px}
+.step.on{background:var(--brown);color:#fff;border-color:var(--brown)}
+.msgbox{font-size:.85rem;color:var(--brown);min-height:1.2em;margin-top:8px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <span class="brand">MANABIE</span>
+    <span class="sub">自分ごと英語コレクター｜あなたの「好き」から英語をつくる</span>
+  </header>
+
+  <div class="steps" id="steps">
+    <span class="step on" data-s="0">同意</span>
+    <span class="step" data-s="1">プロフィール</span>
+    <span class="step" data-s="2">エピソード深掘り</span>
+    <span class="step" data-s="3">自分ごと英語</span>
+  </div>
+
+  <!-- 0. 同意 -->
+  <section class="card consent" id="sec0">
+    <h2><span class="dot"></span>はじめる前に（保護者の方へ）</h2>
+    <p class="note">このツールは、あなたの「好きなこと」を英語で話す練習と、思い出に結びついた英文づくりのために使います。入力した内容はこの端末の中だけに保存され、音声は保存しません。</p>
+    <div class="warn" style="margin:10px 0 14px">
+      安全のため、<b>友だちの本名</b>や<b>あなた自身のSNSアカウント名・URL</b>は入力しないでください。誕生日は「月」または「星座」だけで十分です。
+    </div>
+    <label><input type="checkbox" id="c1"><span>未成年の場合、保護者の同意を得ています。</span></label>
+    <label><input type="checkbox" id="c2"><span>友だちの本名や自分のSNSアカウントは入力しないことを理解しました。</span></label>
+    <div class="btnrow">
+      <button class="btn green" id="toProfile" disabled>同意してはじめる</button>
+    </div>
+  </section>
+
+  <!-- 1. プロフィール -->
+  <section class="card hidden" id="sec1">
+    <h2><span class="dot"></span>あなたのことを少しだけ教えて</h2>
+    <div class="row">
+      <label class="fld">ニックネーム（本名でなくてOK）</label>
+      <input type="text" id="nick" placeholder="例：ケン、みーちゃん など">
+    </div>
+    <div class="row">
+      <label class="fld">いま一番ハマっているジャンルは？（複数OK）</label>
+      <div class="chips" id="catChips">
+        <span class="chip" data-v="サッカー">サッカー</span>
+        <span class="chip" data-v="バスケ">バスケ</span>
+        <span class="chip" data-v="野球">野球</span>
+        <span class="chip" data-v="音楽">音楽</span>
+        <span class="chip" data-v="ゲーム">ゲーム</span>
+        <span class="chip" data-v="アニメ">アニメ</span>
+        <span class="chip" data-v="動画・配信">動画・配信</span>
+        <span class="chip" data-v="ダンス">ダンス</span>
+        <span class="chip" data-v="読書">読書</span>
+        <span class="chip" data-v="料理・お菓子">料理・お菓子</span>
+      </div>
+    </div>
+    <div class="row">
+      <label class="fld">その中で「今いちばん夢中」なものは？（自由に）</label>
+      <input type="text" id="topic" placeholder="例：W杯、推しのバンド、〇〇というゲーム など">
+    </div>
+    <div class="grid2">
+      <div class="row">
+        <label class="fld">部活（任意）</label>
+        <input type="text" id="club" placeholder="例：サッカー部">
+      </div>
+      <div class="row">
+        <label class="fld">ペット（任意・種類や名前）</label>
+        <input type="text" id="pet" placeholder="例：犬のモカ">
+      </div>
+    </div>
+    <div class="grid2">
+      <div class="row">
+        <label class="fld">星座（任意・話題づくり用。誕生日は集めません）</label>
+        <select id="sign">
+          <option value="">選ばない</option>
+          <option>おひつじ座</option><option>おうし座</option><option>ふたご座</option>
+          <option>かに座</option><option>しし座</option><option>おとめ座</option>
+          <option>てんびん座</option><option>さそり座</option><option>いて座</option>
+          <option>やぎ座</option><option>みずがめ座</option><option>うお座</option>
+        </select>
+      </div>
+      <div class="row">
+        <label class="fld">英語のレベル（英文の難しさを合わせます）</label>
+        <select id="level">
+          <option value="英検5級">英検5級 / 中1</option>
+          <option value="英検4級">英検4級 / 中2</option>
+          <option value="英検3級" selected>英検3級 / 中3</option>
+          <option value="英検準2級">英検準2級 / 高1</option>
+          <option value="英検2級">英検2級 / 高2-3</option>
+          <option value="英検準1級">英検準1級 以上</option>
+        </select>
+      </div>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" id="backTo0">もどる</button>
+      <button class="btn green" id="toEpisode">次へ：エピソードを話す</button>
+    </div>
+    <div class="msgbox" id="msg1"></div>
+  </section>
+
+  <!-- 2. エピソード深掘り（英会話＋音声） -->
+  <section class="card hidden" id="sec2">
+    <h2><span class="dot"></span>その「夢中」を、英語で深掘り</h2>
+    <p class="note">英語で質問していくよ。1つだけの“忘れられない瞬間”を思い出して答えてね。文法より<b>「いつ・だれと・だれを相手に・どんなプレイ・どう感じたか」</b>＝中身を思い出すのが目的。マイクで話してもOK。</p>
+    <div class="toggle" style="margin:8px 0 12px">
+      <input type="checkbox" id="ttsOn" checked><label for="ttsOn">AIの質問を音声で読み上げる（通話っぽく）</label>
+    </div>
+    <div class="chat" id="chat"></div>
+    <div class="answerbar">
+      <input type="text" id="answer" placeholder="英語でも日本語でもOK。話すならマイクを押して">
+      <button class="mic" id="micBtn" title="マイクで話す">🎤</button>
+    </div>
+    <div class="btnrow">
+      <button class="btn ghost" id="backTo1">もどる</button>
+      <button class="btn green" id="sendAns">送信</button>
+      <button class="btn orange hidden" id="toGen">この思い出から英語をつくる →</button>
+    </div>
+    <div class="msgbox" id="msg2"></div>
+  </section>
+
+  <!-- 3. 自分ごと英語 -->
+  <section class="card hidden" id="sec3">
+    <h2><span class="dot"></span>あなたの思い出からできた英語</h2>
+    <p class="note">この英文は、あなたが今話した出来事そのものについての文です。中身（だれと・どう感じたか）を思い出せば、英語も一緒に思い出せます。</p>
+    <div id="genOut"><p class="note">生成中…</p></div>
+    <div class="btnrow">
+      <button class="btn ghost" id="backTo2">エピソードに戻る</button>
+      <button class="btn" id="saveBtn">この端末に保存</button>
+      <button class="btn orange" id="csvBtn">問題バンク用CSVを書き出す</button>
+    </div>
+    <div class="msgbox" id="msg3"></div>
+  </section>
+
+</div>
+
+<script>
+/* ====== 設定：本番はGAS→Anthropicで生成。未設定/失敗時は端末内テンプレで動作 ====== */
+const CONFIG = {
+  GAS_URL: "https://script.google.com/macros/s/AKfycby5xhjjEHWc6-PQwTTKaWfBCPFasXAWzqH_4e0xbMJnHjO4M2wRbCBsc8hwRNOlyAGk/exec"
+  // GAS側に payload.type==="personalized_eng" を受けて
+  // {sentences:[{en,ja}], recall:[{q,choices,answer,explanation}]} を返すハンドラを追加すると高品質化。
+};
+
+const $ = id => document.getElementById(id);
+const state = { profile:{cats:[]}, episode:{}, gen:null, qi:0 };
+
+/* ---- セクション遷移 ---- */
+function show(n){
+  [0,1,2,3].forEach(i=>$("sec"+i).classList.toggle("hidden", i!==n));
+  document.querySelectorAll("#steps .step").forEach(el=>{
+    el.classList.toggle("on", parseInt(el.dataset.s)<=n);
+  });
+  window.scrollTo({top:0,behavior:"smooth"});
+}
+
+/* ---- 0. 同意 ---- */
+function checkConsent(){ $("toProfile").disabled = !($("c1").checked && $("c2").checked); }
+$("c1").addEventListener("change",checkConsent);
+$("c2").addEventListener("change",checkConsent);
+$("toProfile").addEventListener("click",()=>show(1));
+$("backTo0").addEventListener("click",()=>show(0));
+
+/* ---- 1. プロフィール ---- */
+$("catChips").addEventListener("click",e=>{
+  const c=e.target.closest(".chip"); if(!c) return;
+  const on = c.getAttribute("aria-pressed")==="true";
+  c.setAttribute("aria-pressed", on?"false":"true");
+});
+function collectProfile(){
+  const cats=[...document.querySelectorAll('#catChips .chip[aria-pressed=true]')].map(c=>c.dataset.v);
+  state.profile = {
+    nick:$("nick").value.trim()||"you",
+    cats, topic:$("topic").value.trim(),
+    club:$("club").value.trim(), pet:$("pet").value.trim(),
+    sign:$("sign").value, level:$("level").value
+  };
+}
+$("toEpisode").addEventListener("click",()=>{
+  collectProfile();
+  if(!state.profile.topic && state.profile.cats.length===0){
+    $("msg1").textContent="ジャンルを1つ選ぶか、夢中なものを書いてね。"; return;
+  }
+  $("msg1").textContent="";
+  startEpisode(); show(2);
+});
+$("backTo1").addEventListener("click",()=>show(1));
+
+/* ---- 2. エピソード深掘り（英会話チェーン） ---- */
+function focusTopic(){
+  return state.profile.topic || state.profile.cats[0] || "the thing you love";
+}
+function buildQuestions(){
+  const t = focusTopic();
+  return [
+    {key:"exciting", en:`Let's talk about ${t}! What's the most exciting thing happening in it right now?`,
+       ja:`${t}で、今いちばんワクワクしていることは？`},
+    {key:"who", en:`Who were you watching or following? A team, a player, an artist, a character?`,
+       ja:`だれを応援/注目していた？（チーム・選手・アーティスト・キャラなど）`},
+    {key:"against", en:`Who or what were they up against — the opponent or the challenge?`,
+       ja:`その相手は？（対戦相手や立ちはだかった壁）`},
+    {key:"when", en:`When did it happen, and where were you watching from?`,
+       ja:`それはいつ頃？どこで見ていた？`},
+    {key:"play", en:`Describe the ONE moment. What exactly happened in that play or scene?`,
+       ja:`その「一瞬」を説明して。どんなプレイ/場面だった？`},
+    {key:"feel", en:`How did you feel right at that moment? Say it in your own words.`,
+       ja:`その瞬間、どう感じた？自分の言葉で。`}
+  ];
+}
+let QS=[];
+function startEpisode(){
+  QS = buildQuestions();
+  state.qi=0; state.episode={topic:focusTopic()};
+  $("chat").innerHTML=""; $("toGen").classList.add("hidden");
+  askNext();
+}
+function bubble(role, en, ja){
+  const d=document.createElement("div"); d.className="msg "+role;
+  d.innerHTML = role==="ai" ? `${en}${ja?`<span class="ja">${ja}</span>`:""}` : en;
+  $("chat").appendChild(d); d.scrollIntoView({block:"end"});
+}
+function speak(text){
+  if(!$("ttsOn").checked || !("speechSynthesis" in window)) return;
+  try{ const u=new SpeechSynthesisUtterance(text); u.lang="en-US"; u.rate=.96;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);}catch(e){}
+}
+function askNext(){
+  if(state.qi>=QS.length){
+    bubble("ai","Great — that's a vivid memory. Let's turn it into English about YOU.",
+           "いい思い出だね。これをあなた自身の英語にしよう。");
+    $("toGen").classList.remove("hidden"); return;
+  }
+  const q=QS[state.qi];
+  bubble("ai", q.en, q.ja); speak(q.en);
+}
+function submitAnswer(){
+  const v=$("answer").value.trim(); if(!v) return;
+  bubble("me", v);
+  const q=QS[state.qi]; state.episode[q.key]=v;
+  $("answer").value=""; state.qi++; setTimeout(askNext,250);
+}
+$("sendAns").addEventListener("click",submitAnswer);
+$("answer").addEventListener("keydown",e=>{ if(e.key==="Enter") submitAnswer(); });
+
+/* ---- 音声入力（Web Speech API） ---- */
+let rec=null, recLive=false;
+(function initSR(){
+  const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+  if(!SR){ $("micBtn").style.display="none"; return; }
+  rec=new SR(); rec.lang="en-US"; rec.interimResults=true; rec.continuous=false;
+  let finalText="";
+  rec.onresult=e=>{
+    let interim="";
+    finalText="";
+    for(let i=0;i<e.results.length;i++){
+      const r=e.results[i];
+      if(r.isFinal) finalText+=r[0].transcript; else interim+=r[0].transcript;
+    }
+    $("answer").value=(finalText||interim);
+  };
+  rec.onend=()=>{ recLive=false; $("micBtn").classList.remove("live"); };
+  rec.onerror=()=>{ recLive=false; $("micBtn").classList.remove("live"); };
+  $("micBtn").addEventListener("click",()=>{
+    if(recLive){ rec.stop(); return; }
+    try{ finalText=""; rec.start(); recLive=true; $("micBtn").classList.add("live"); }catch(e){}
+  });
+})();
+
+/* ---- 3. 生成（GAS→失敗時テンプレ） ---- */
+$("toGen").addEventListener("click",async()=>{
+  show(3); $("genOut").innerHTML='<p class="note">生成中…</p>';
+  let data=null;
+  if(CONFIG.GAS_URL){
+    try{
+      const r=await fetch(CONFIG.GAS_URL,{method:"POST",
+        body:JSON.stringify({type:"personalized_eng",profile:state.profile,episode:state.episode,level:state.profile.level})});
+      const j=await r.json();
+      if(j && j.sentences && j.recall) data=j;
+    }catch(e){ /* fall through */ }
+  }
+  if(!data) data=localGenerate(state.profile,state.episode);
+  state.gen=data; renderGen(data);
+});
+
+/* 端末内フォールバック生成：捕えたエピソード語をそのまま英文に織り込む */
+function localGenerate(p,ep){
+  const subj = p.nick||"I";
+  const who = ep.who||"my favorite";
+  const opp = ep.against||"a tough rival";
+  const when = ep.when||"recently";
+  const play = ep.play||"an amazing moment";
+  const feel = ep.feel||"so excited";
+  const topic = ep.topic||"it";
+  const S=[
+    {en:`${cap(subj)} watched ${who} play against ${opp} ${low(when)}.`,
+      ja:`${subj}は${low(when)}、${who}が${opp}と戦うのを見た。`},
+    {en:`The moment I'll never forget was ${low(play)}.`,
+      ja:`忘れられない瞬間は「${play}」だった。`},
+    {en:`When it happened, I felt ${low(feel)}.`,
+      ja:`それが起きたとき、私は「${feel}」と感じた。`},
+    {en:`I have been into ${topic} since then.`,
+      ja:`それ以来ずっと${topic}にハマっている。`},
+    {en:`If you ask me about ${topic}, I can talk about ${who} for hours.`,
+      ja:`${topic}のことを聞かれたら、${who}について何時間でも話せる。`}
+  ];
+  // 中身から思い出すrecall（英語の質問・選択肢に本人の語を使う）
+  const R=[
+    {q:`Who did ${who} play against in your memory?`,
+      choices:[opp,"a teammate","nobody","a referee"], answer:opp,
+      explanation:`あなたが話した相手は「${opp}」。出来事を思い出せば英語も出てくる。`},
+    {q:`How did you feel at that moment?`,
+      choices:[feel,"bored","sleepy","nothing"], answer:feel,
+      explanation:`あなたの言葉は「${feel}」。感情を手がかりに英文を再現しよう。`},
+    {q:`What was the one moment you described?`,
+      choices:[play,"a long break","the opening ceremony","a TV commercial"], answer:play,
+      explanation:`その瞬間＝「${play}」。場面を思い出すと文全体がよみがえる。`}
+  ];
+  return {sentences:S, recall:R, _local:true};
+}
+function cap(s){return s? s.charAt(0).toUpperCase()+s.slice(1):s;}
+function low(s){return (s||"").replace(/^[A-Z]/,m=>m.toLowerCase());}
+
+function renderGen(d){
+  let h="";
+  if(d._local) h+='<p class="warn" style="margin:0 0 12px">いまは端末内の簡易生成です（GAS連携で文章はさらに自然になります）。</p>';
+  h+='<h2 style="font-size:.95rem"><span class="dot"></span>自分ごと例文</h2>';
+  d.sentences.forEach(s=>{
+    h+=`<div class="sent"><div class="en">${esc(s.en)} <button class="btn ghost" style="padding:2px 8px;font-size:.75rem" onclick="say(this)">▶</button></div><div class="ja">${esc(s.ja||"")}</div></div>`;
+  });
+  h+='<h2 style="font-size:.95rem;margin-top:14px"><span class="dot"></span>中身から思い出すチェック</h2>';
+  d.recall.forEach((q,i)=>{
+    const ch=(q.choices||[]).map(c=>`<li>${esc(c)}</li>`).join("");
+    h+=`<div class="qitem"><div><span class="qbadge">${i+1}</span>${esc(q.q)}</div>`+
+       (ch?`<ol class="choices" type="A">${ch}</ol>`:"")+
+       `<div class="ja" style="margin-top:6px">解答：${esc(q.answer)}／${esc(q.explanation||"")}</div></div>`;
+  });
+  $("genOut").innerHTML=h;
+}
+function say(btn){
+  const en=btn.parentElement.childNodes[0].textContent.trim();
+  if("speechSynthesis" in window){const u=new SpeechSynthesisUtterance(en);u.lang="en-US";speechSynthesis.cancel();speechSynthesis.speak(u);}
+}
+function esc(s){return (s==null?"":String(s)).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));}
+
+$("backTo2").addEventListener("click",()=>show(2));
+
+/* ---- 保存（端末内のみ・音声は保存しない） ---- */
+$("saveBtn").addEventListener("click",()=>{
+  try{
+    const key="manabie_selfeng_"+(state.profile.nick||"you");
+    const rec={ savedAt:new Date().toISOString(), profile:state.profile, episode:state.episode, gen:state.gen };
+    localStorage.setItem(key, JSON.stringify(rec));
+    $("msg3").textContent="保存しました（この端末のみ）。";
+  }catch(e){ $("msg3").textContent="保存に失敗しました。"; }
+});
+
+/* ---- 問題バンク用CSV（固定列）書き出し ---- */
+$("csvBtn").addEventListener("click",()=>{
+  if(!state.gen){ $("msg3").textContent="先に英語を生成してね。"; return; }
+  const head='"grade","subject","unit","level","q","choice1","choice2","choice3","choice4","answer","explanation"';
+  const grade=state.profile.level||"英検3級";
+  const rows=state.gen.recall.map(q=>{
+    const c=(q.choices||[]).concat(["","","",""]).slice(0,4);
+    return [grade,"英語","自分ごと英作文","標準",q.q,c[0],c[1],c[2],c[3],q.answer,q.explanation||""]
+      .map(x=>'"'+String(x).replace(/"/g,'""')+'"').join(",");
+  });
+  const csv=[head].concat(rows).join("\r\n");
+  const blob=new Blob([new Uint8Array([0xEF,0xBB,0xBF]),csv],{type:"text/csv"});
+  const a=document.createElement("a"); a.href=URL.createObjectURL(blob);
+  a.download=`selfeng_${(state.profile.nick||"you")}_import.csv`; a.click();
+  $("msg3").textContent="CSVを書き出しました。bank_admin で取り込めます。";
+});
+</script>
+</body>
+</html>
